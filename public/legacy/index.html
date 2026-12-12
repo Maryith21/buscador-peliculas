@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buscador de Películas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Catálogo de Películas</h1>
+
+    <div class="controles">
+      <input type="text" id="buscador" placeholder="Buscar por título...">
+      <button type="button" id="btn-limpiar">Limpiar</button>
+
+        <select id="filtro-genero" aria-label="Filtrar por género">
+            <option value="Todos">Todos los géneros</option>
+            <option value="Ciencia Ficción">Ciencia Ficción</option>
+            <option value="Drama">Drama</option>
+            <option value="Suspenso">Suspenso</option>
+            <option value="Animación">Animación</option>
+            <option value="Acción">Acción</option>
+        </select>
+        <select id="ordenar-peliculas" aria-label="Ordenar películas">
+            <option value="defecto">Ordenar por...</option>
+            <option value="anio-desc">Año (más recientes)</option>
+            <option value="anio-asc">Año (más antiguas)</option>
+            <option value="calificacion-desc">Mejor calificación</option>
+        </select>
+        <label class="solo-favoritos">
+            <input type="checkbox" id="solo-favoritos"> Solo favoritos
+        </label>
+        <label for="calificacion-minima" class="filtro-calificacion">
+            Calificación mínima: <span id="valor-calificacion">0</span>
+            <input type="range" id="calificacion-minima" min="0" max="10" step="0.5" value="0">
+        </label>
+    </div>
+  </header>
+
+  <main>
+    <p id="contador-resultados"></p>
+    <div id="contenedor-peliculas"></div>
+  </main>
+
+  <div id="modal-detalle" class="modal" hidden>
+    <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button type="button" id="modal-cerrar" class="modal-cerrar" aria-label="Cerrar">Cerrar</button>
+      <h2 id="modal-titulo"></h2>
+      <p><strong>Año:</strong> <span id="modal-anio"></span></p>
+      <p><strong>Género:</strong> <span id="modal-genero"></span></p>
+      <p><strong>Calificación:</strong> <span id="modal-calificacion"></span></p>
+      <p id="modal-sinopsis"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
