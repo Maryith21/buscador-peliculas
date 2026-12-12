@@ -16,7 +16,7 @@ Por eso el equipo migra el proyecto a un nuevo entorno:
 | Datos | Arreglo `peliculas` dentro de `app.js` | Archivo `src/data/peliculas.json` |
 | Favoritos | `localStorage`, clave `peliculasFavoritas` | Misma clave y formato (los datos de los usuarios se conservan) |
 | Pruebas | Ninguna | Pruebas de caracterización con Vitest + jsdom |
-| Publicación | Abrir `index.html` | GitHub Pages; la versión original queda publicada en `/legacy` |
+| Ejecución | Abrir `index.html` | Servidor de desarrollo y construcción con Vite; la versión original sigue disponible en `/legacy` |
 
 **Alcance:** las seis historias de usuario deben funcionar igual que antes de la migración. No se agregan
 funcionalidades nuevas.
@@ -29,7 +29,7 @@ funcionalidades nuevas.
 | 1. Oleada 1: base | Junior | `oleada-1` | Proyecto React + Vite, `peliculas.json`, tarjetas y contador (catálogo y HU-01) |
 | 2. Oleada 2: filtros | Rubén | `oleada-2` | Búsqueda, género, orden, calificación mínima y Limpiar (HU-02, HU-03, HU-06) |
 | 3. Oleada 3: favoritos y detalle | Maryith | `oleada-3` | Favoritos con `localStorage` y ventana de detalle (HU-04, HU-05) y verificación de datos |
-| 4. Despliegue | Rubén | `despliegue` | Publicación en GitHub Pages con la versión original en paralelo y etiqueta `v2.0-react` |
+| 4. Cierre | Equipo | `cierre` | Notificación de finalización, unión de la rama a `main` mediante pull request y etiqueta `v2.0-react` |
 
 Todas las fases se trabajan en la rama única `migracion-react`, con commits pequeños cuyo mensaje indica la fase.
 Al terminar la migración, `migracion-react` se une a `main` mediante un pull request y se crea la etiqueta `v2.0-react`.
@@ -42,8 +42,8 @@ npm test
 ```
 
 Las pruebas de `tests/caracterizacion.test.js` se ejecutan contra las dos versiones. Una historia está
-migrada cuando su prueba pasa también en la versión React. Las que aún no se han migrado aparecen como
-*skipped*.
+migrada cuando su prueba pasa también en la versión React. Con la oleada 3 las seis historias están migradas
+y las 32 pruebas pasan.
 
 **Regla para quien migra:** conservar los mismos `id` y clases del HTML original, porque las pruebas los usan.
 
@@ -52,3 +52,21 @@ migrada cuando su prueba pasa también en la versión React. Las que aún no se 
 - La versión original sigue funcionando en `public/legacy/` (en desarrollo: <http://localhost:5173/legacy/>).
 - La etiqueta `v1.0-vanilla` marca la última versión antes de migrar. Si la versión nueva falla, se puede
   volver a ella (ver el plan de reversión en la fase 4).
+
+## Notificación de finalización
+
+La migración terminó. Las seis historias de usuario (HU-01 a HU-06) funcionan en React igual que en la versión
+original: las 32 pruebas de caracterización pasan sobre las dos versiones, y los favoritos guardados por la
+versión anterior se conservan porque se mantuvo la clave `peliculasFavoritas` y su formato.
+
+- Versión migrada: etiqueta `v2.0-react`.
+- Versión original, sin cambios: etiqueta `v1.0-vanilla` y carpeta `public/legacy/`.
+
+## Plan de reversión
+
+Si la versión nueva presenta una falla grave:
+
+1. Revertir en `main` la unión de la migración: `git revert -m 1 <commit-de-merge>`.
+2. O recuperar el código completo de la versión original: `git checkout v1.0-vanilla`.
+
+Mientras tanto, la versión original sigue disponible en `public/legacy/`.
